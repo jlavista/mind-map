@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create and organize mind maps in your browser. Keep a private local library and export JSON, ZIP, SVG, PNG, or PDF. No uploads or analytics.">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>JustTools / Mind Map &mdash; Your ideas, connected</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=2026.12.08.1">
+  <script src="app.js?v=2026.12.08.1" type="module"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="brand">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="9" width="8" height="6" rx="2"/><path d="M12 9V5H5M16 12h5M8 12H3M12 15v5h6"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="20" r="2"/></svg>
+      </span>
+      <span class="brand-name">JustTools / Mind Map</span>
+      <span class="badge">BROWSER ONLY</span>
+      <p class="brand-tagline">100% free. No ads. No uploads. Your ideas stay in this browser.</p>
+      <p id="app-version" class="brand-tagline">v2026.12.08.1 (loading...)</p>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">A LITTLE SPACE TO THINK BIG</p>
+      <h1>A thought.<br><span>A whole new direction.</span></h1>
+      <p>Start with an idea. Give it branches. See how it all connects.</p>
+    </section>
+    <div class="workspace">
+      <aside class="editor" aria-labelledby="edit-title">
+        <span class="step">01 / GROW YOUR IDEA</span>
+        <h2 id="edit-title">Make a connection.</h2>
+        <p class="description">Click a bubble to select it, or right-click for quick actions. Drag it to position the idea and its children. Use the controls below to edit or reconnect branches.</p>
+        <label for="outline">Find an idea</label>
+        <select id="outline" aria-label="Select an idea from the outline" data-lock></select>
+        <label for="label">Selected idea</label>
+        <input id="label" type="text" maxlength="160" autocomplete="off" data-lock aria-describedby="label-hint">
+        <p id="label-hint" class="hint">Name new ideas directly in their bubble, or right-click an existing bubble and choose Edit idea. Enter applies; Escape cancels. F2 also edits in place. You can still edit here. Double-click a branch to collapse it.</p>
+        <div class="button-grid">
+          <button id="add-child" class="button primary" type="button" data-lock>Add a branch</button>
+          <button id="add-sibling" class="button secondary" type="button" data-lock>Add a sibling</button>
+        </div>
+        <fieldset class="color-picker">
+          <legend>Idea color</legend>
+          <div id="color-palette" class="color-palette" role="group" aria-label="Preset and custom idea colors"></div>
+          <div class="custom-color">
+            <label for="color">Add custom color</label>
+            <input id="color" type="color" value="#43826b" data-lock>
+          </div>
+          <p class="hint">Pick a preset, or add a custom color to reuse in this browser.</p>
+        </fieldset>
+        <div class="button-grid">
+          <button id="collapse" class="button secondary" type="button" data-lock>Collapse branch</button>
+          <button id="flip" class="button secondary" type="button" data-lock>Move to other side</button>
+          <button id="move-up" class="button secondary" type="button" data-lock>Move up</button>
+          <button id="move-down" class="button secondary" type="button" data-lock>Move down</button>
+        </div>
+        <label for="parent">Move branch under</label>
+        <div class="inline">
+          <select id="parent" aria-label="New parent idea" data-lock></select>
+          <button id="move" class="button secondary" type="button" data-lock>Move</button>
+        </div>
+        <button id="remove" class="button danger full" type="button" data-lock>Delete branch</button>
+        <p class="hint">Deleting also removes child ideas. Undo brings them back. The central idea cannot be deleted.</p>
+        <section class="save-section" aria-labelledby="save-title">
+          <span class="step">02 / KEEP THE CONNECTIONS</span>
+          <h2 id="save-title">Take your ideas along.</h2>
+          <button id="save" class="button primary full" type="button" data-lock>Save editable map (.json)</button>
+          <div class="button-grid">
+            <button id="svg-export" class="button secondary" type="button" data-lock>Download SVG</button>
+            <button id="png-export" class="button secondary" type="button" data-lock>Download PNG</button>
+          </div>
+          <button id="pdf-export" class="button secondary full" type="button" data-lock>Download PDF</button>
+          <p class="hint">All your maps are saved automatically in this browser. Download JSON for an editable backup of the current map. PDF and images show expanded branches only; use Expand all to include every idea. PDF fits one page. Large PNG/PDF images are scaled down; SVG stays sharp at any size.</p>
+          <input id="file" type="file" accept=".json,application/json" hidden>
+          <button id="open" class="button secondary full" type="button" data-lock>Open a saved map</button>
+        </section>
+        <div class="privacy"><strong>Your thoughts. Your business.</strong><p>No uploads, analytics, accounts, or external requests. Your map library is saved on this device in this browser. Clearing site data removes it; private browsing may erase it when you close the browser. Save all maps as ZIP, or one map as JSON, for a separate backup.</p></div>
+      </aside>
+      <section class="map-panel" aria-labelledby="map-title">
+        <div class="map-heading">
+          <div><span class="step">YOUR THINKING SPACE</span><h2><button id="map-title" type="button" title="Edit the map name here" data-lock>Room for a new direction.</button></h2></div>
+          <span id="save-state" class="badge">LOCAL AUTOSAVE</span>
+        </div>
+        <div class="toolbar" aria-label="Map controls">
+          <div class="toolbar-group">
+            <button id="undo" class="button secondary compact" type="button" data-lock disabled>Undo</button>
+            <button id="redo" class="button secondary compact" type="button" data-lock disabled>Redo</button>
+            <button id="expand-all" class="button secondary compact" type="button" data-lock>Expand all</button>
+            <button id="auto-layout" class="button secondary compact" type="button" data-lock disabled>Auto layout</button>
+          </div>
+          <div class="toolbar-group">
+            <button id="zoom-out" class="button secondary compact" type="button" aria-label="Zoom out" data-lock>&minus;</button>
+            <output id="zoom" aria-label="Zoom level">100%</output>
+            <button id="zoom-in" class="button secondary compact" type="button" aria-label="Zoom in" data-lock>+</button>
+            <button id="fit" class="button secondary compact" type="button" data-lock>Fit map</button>
+          </div>
+        </div>
+        <p class="hint map-instructions">Right-click empty space to add an independent idea, or a bubble to add branches, siblings, or edit it. Drag a bubble to move its branch; drag the background to pan. Scroll to zoom. Auto layout resets manual positions.</p>
+        <div id="canvas-frame" class="canvas-frame">
+          <svg id="map" xmlns="http://www.w3.org/2000/svg" role="tree" tabindex="0" aria-haspopup="menu" aria-controls="node-menu" aria-label="Mind map. Right-click empty space to add an independent idea. Tab adds a child; Enter adds a sibling; arrows navigate; F2 edits; Delete removes a branch.">
+            <g id="viewport"></g>
+          </svg>
+        </div>
+        <div class="map-bottom"><span id="count" class="hint"></span><button id="new" class="text-button" type="button" data-lock>Start a new map</button></div>
+        <details class="keyboard-help">
+          <summary>Keyboard shortcuts</summary>
+          <p>When the map is focused: <kbd>Tab</kbd> adds a child, <kbd>Enter</kbd> adds a sibling (a child for the center), <kbd>F2</kbd> edits, <kbd>Delete</kbd> removes a branch, and <kbd>Space</kbd> collapses or expands. Up/down navigate ideas; left goes to the parent; right goes to a child. <kbd>Shift + F10</kbd> opens the idea menu; its arrow keys navigate and <kbd>Escape</kbd> closes it. <kbd>Ctrl/Cmd + Z</kbd> undoes; <kbd>Ctrl/Cmd + Shift + Z</kbd> redoes. <kbd>Shift + Tab</kbd> leaves the map. Text fields keep normal editing shortcuts.</p>
+        </details>
+      </section>
+      <aside class="map-library" aria-labelledby="library-title">
+        <span class="step">YOUR LOCAL NOTEBOOK</span>
+        <h2 id="library-title">Mind maps.</h2>
+        <p id="library-count" class="hint"></p>
+        <button id="library-new" class="button primary full" type="button" data-lock>New mind map</button>
+        <p class="hint">Select a map to open it. Double-click an entry, or click the title above the thinking space, to edit its name right there. Enter applies; Escape cancels.</p>
+        <nav aria-label="Your mind maps"><ul id="map-list" class="map-list"></ul></nav>
+        <div class="library-actions">
+          <span class="step">CURRENT MAP</span>
+          <button id="library-rename" class="button secondary full" type="button" data-lock>Rename map</button>
+          <form id="map-name-form" novalidate hidden>
+            <label for="map-name">Folder / map name</label>
+            <input id="map-name" type="text" maxlength="100" autocomplete="off" data-lock>
+            <div class="button-grid">
+              <button class="button primary" type="submit" data-lock>Apply name</button>
+              <button id="map-name-cancel" class="button secondary" type="button" data-lock>Cancel</button>
+            </div>
+          </form>
+          <button id="library-save" class="button secondary full" type="button" data-lock>Save this map (.json)</button>
+          <button id="library-remove" class="button danger full" type="button" data-lock>Delete this map</button>
+          <p class="hint">JSON saves only the current map. Deleting a map cannot be undone. Switching maps clears Undo / Redo, not your saved ideas.</p>
+        </div>
+        <div class="save-section" role="group" aria-label="Back up all mind maps">
+          <span class="step">ALL MAPS</span>
+          <button id="library-save-all" class="button primary full" type="button" data-lock>Save all maps (.zip)</button>
+          <button id="library-open-zip" class="button secondary full" type="button" data-lock>Open library ZIP</button>
+          <input id="library-zip-file" type="file" accept=".zip,application/zip" data-lock hidden>
+          <p class="hint">One ZIP keeps every map, folder name, and saved setting. Opening it lets you add maps or replace the library. Everything stays on your device.</p>
+        </div>
+      </aside>
+    </div>
+    <div class="feedback"><p id="status" role="status" aria-live="polite">Loading your thinking space...</p><p id="error" class="error" role="alert" hidden></p><p id="storage-warning" class="error" role="alert" hidden></p></div>
+    <footer>Your ideas. Your device. No cloud in between.<br><a href="https://jlavista.github.io/just-tools/">All JustTools</a> &middot; <a href="https://github.com/jlavista/mind-map" target="_blank" rel="noopener noreferrer">Source code</a></footer>
+    <div id="node-menu" class="context-menu" role="menu" aria-label="Idea actions" hidden>
+      <p id="menu-title" class="menu-title"></p>
+      <button id="menu-new-idea" type="button" role="menuitem" tabindex="-1" data-menu-action="new-idea" hidden>New idea</button>
+      <button id="menu-add-child" type="button" role="menuitem" tabindex="-1" data-menu-action="add-child">Add a branch</button>
+      <button id="menu-add-sibling" type="button" role="menuitem" tabindex="-1" data-menu-action="add-sibling">Add a sibling</button>
+      <button id="menu-edit" type="button" role="menuitem" tabindex="-1" data-menu-action="edit">Edit idea</button>
+      <div class="menu-separator" role="separator"></div>
+      <button id="menu-collapse" type="button" role="menuitem" tabindex="-1" data-menu-action="collapse">Collapse branch</button>
+      <button id="menu-move-up" type="button" role="menuitem" tabindex="-1" data-menu-action="move-up">Move up</button>
+      <button id="menu-move-down" type="button" role="menuitem" tabindex="-1" data-menu-action="move-down">Move down</button>
+      <button id="menu-flip" type="button" role="menuitem" tabindex="-1" data-menu-action="flip">Move to other side</button>
+      <div class="menu-separator" role="separator"></div>
+      <button id="menu-remove" class="menu-danger" type="button" role="menuitem" tabindex="-1" data-menu-action="remove">Delete branch</button>
+    </div>
+    <dialog id="replace-dialog" aria-labelledby="replace-title">
+      <h2 id="replace-title">Keep your current ideas?</h2>
+      <p>This will replace only the current map and its browser autosave. Your other maps are kept. Go back and download JSON for a separate backup, or replace it. Undo can restore the previous map while this tab stays open.</p>
+      <div class="dialog-actions"><button id="keep" class="button primary" type="button" autofocus>Go back</button><button id="replace" class="button danger" type="button">Replace map</button></div>
+    </dialog>
+    <dialog id="delete-map-dialog" aria-labelledby="delete-map-title">
+      <h2 id="delete-map-title">Delete this mind map?</h2>
+      <p id="delete-map-message"></p>
+      <div class="dialog-actions"><button id="delete-map-cancel" class="button primary" type="button" autofocus>Keep map</button><button id="delete-map-confirm" class="button danger" type="button">Delete permanently</button></div>
+    </dialog>
+    <dialog id="library-import-dialog" aria-labelledby="library-import-title">
+      <h2 id="library-import-title">Open your library backup.</h2>
+      <p id="library-import-summary"></p>
+      <p><strong>Add maps</strong> keeps your existing maps and gives imported copies unique names. <strong>Replace all maps</strong> removes the current library and opens the backup instead. Replacement cannot be undone; save your current library as ZIP first if you need to keep it.</p>
+      <div class="dialog-actions">
+        <button id="library-import-cancel" class="button primary" type="button" autofocus>Cancel</button>
+        <button id="library-import-add" class="button secondary" type="button">Add maps</button>
+        <button id="library-import-replace" class="button danger" type="button">Replace all maps</button>
+      </div>
+    </dialog>
+    <noscript><p class="error">Please enable JavaScript. Mind maps are created and edited on your device.</p></noscript>
+  </main>
+</body>
+</html>

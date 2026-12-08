@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+
+# Keep exported maps and library backups out of the public repository.
+*.json
+*.zip
+*.pdf
+*.png
+*.svg
+!/icon.svg
